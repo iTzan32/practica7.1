@@ -1,13 +1,13 @@
-FROM node:14
+# Cambia el 14 por el 22 para que coincida con tu sistema
+FROM node:22-slim 
 
-# Create app directory
-WORKDIR /usr/src/app
+# El resto de tu archivo está perfecto, solo cambia la ruta si quieres 
+# algo más estándar, pero /usr/src/app funciona bien.
+WORKDIR /app
 
-# Install app dependencies
 COPY package.json yarn.lock ./
 RUN yarn install
 
-# Bundle app source
 COPY . .
 
 EXPOSE 8080
